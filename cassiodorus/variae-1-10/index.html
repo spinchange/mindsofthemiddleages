@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The King to Boethius, on Bad Coin · Minds of the Middle Ages</title>
+<meta name="description" content="Cassiodorus, Variae 1.10: King Theoderic asks Boethius to look into underweight gold coin. A new English translation with notes, the Latin text, and the puzzle of the six thousand denarii.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica+SC&family=IM+Fell+Great+Primer+SC&display=swap" rel="stylesheet">
+<style>
+/* Layout: a centered leaf of a university manuscript. Aged parchment, red ruling, blackletter rubrics, Fell-type body, red-and-blue lombard initials. One visual world, single theme by choice. */
+:root{
+  --vellum:#e8d9b5;
+  --ink:#3a2817;          /* iron-gall brown */
+  --faded:#6e5636;
+  --rubric:#9e2a17;       /* vermilion */
+  --lapis:#1f3f7a;        /* ultramarine */
+  --gilt:#a8843c;
+  --ruling:rgba(158,42,23,.28);
+  --display:"UnifrakturMaguntia","Old English Text MT",serif;   /* initial letter and Explicit only */
+  --heading:"IM Fell Great Primer SC","IM Fell English SC",Garamond,Georgia,serif;
+  --body:"IM Fell English",Garamond,Georgia,serif;
+  --caps:"IM Fell English SC","IM Fell DW Pica SC",Garamond,Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:#2b2015}
+body{
+  margin:0;color:var(--ink);font-family:var(--body);font-size:1.12rem;line-height:1.62;text-align:center;
+  background-color:var(--vellum);
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(255,248,225,.55) 0%, rgba(255,248,225,0) 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(92,58,22,.42) 100%),
+    radial-gradient(circle at 12% 18%, rgba(140,96,40,.16) 0 6%, transparent 9%),
+    radial-gradient(circle at 86% 64%, rgba(140,96,40,.13) 0 5%, transparent 8%),
+    radial-gradient(circle at 70% 8%, rgba(140,96,40,.10) 0 3%, transparent 5%),
+    radial-gradient(circle at 22% 82%, rgba(120,80,30,.12) 0 4%, transparent 7%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-attachment:fixed,fixed,scroll,scroll,scroll,scroll,scroll;
+}
+a{color:var(--lapis);text-decoration-color:rgba(31,63,122,.45);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--rubric);outline-offset:2px}
+.wrap{
+  max-width:960px;margin:0 auto;padding:0 56px 72px;position:relative;
+  background:
+    linear-gradient(var(--ruling),var(--ruling)) 28px 0/1px 100% no-repeat,
+    linear-gradient(var(--ruling),var(--ruling)) 34px 0/1px 100% no-repeat,
+    linear-gradient(var(--ruling),var(--ruling)) calc(100% - 28px) 0/1px 100% no-repeat,
+    linear-gradient(var(--ruling),var(--ruling)) calc(100% - 34px) 0/1px 100% no-repeat;
+}
+@media (max-width:640px){.wrap{padding:0 22px 56px;background:none}}
+header{padding:64px 0 28px;display:grid;gap:14px;justify-items:center}
+.kicker{font-family:var(--caps);font-size:1rem;letter-spacing:.12em;color:var(--rubric)}
+h1,h2,h3{font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-family:var(--heading);font-size:clamp(2.4rem,6.4vw,4.1rem);letter-spacing:.02em;color:var(--rubric);text-shadow:0 1px 0 rgba(255,240,210,.5)}
+h2{font-family:var(--heading);font-size:2.05rem;letter-spacing:.02em;color:var(--rubric)}
+h3{font-family:var(--caps);font-size:1.3rem;color:var(--lapis);letter-spacing:.03em}
+.latin{display:block;font-family:var(--caps);font-size:.95rem;letter-spacing:.14em;color:var(--faded);margin-bottom:4px}
+p{margin:0 auto;max-width:60ch}
+.lede{font-size:1.2rem;text-align:left;max-width:56ch}
+.lede::first-letter{
+  float:left;font-family:var(--display);font-size:4.4rem;line-height:.8;padding:8px 10px 4px 8px;margin:4px 12px 0 0;
+  color:var(--lapis);border:1.5px solid var(--rubric);outline:1px solid var(--rubric);outline-offset:3px;background:rgba(255,246,220,.45)
+}
+.fleuron{color:var(--rubric);font-size:1.4rem;letter-spacing:.6em;padding-left:.6em}
+section{padding:44px 0 0;display:grid;gap:18px;justify-items:center}
+section > *{width:100%}
+.rule{height:9px;max-width:520px;margin:0 auto;border-top:1px solid var(--rubric);border-bottom:1px solid var(--rubric);opacity:.55}
+
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.work{
+  padding:20px 18px;display:grid;gap:8px;align-content:start;justify-items:center;
+  border:1px solid rgba(110,86,54,.45);outline:1px solid rgba(110,86,54,.25);outline-offset:-6px;
+  background:rgba(255,246,220,.28)
+}
+.pill{font-family:var(--caps);font-size:.9rem;letter-spacing:.1em}
+.pill::before,.pill::after{content:" ❦ ";font-size:.8em}
+.pill.live{color:var(--lapis)}
+.pill.soon{color:var(--rubric)}
+.credits{font-size:.95rem;color:var(--faded);display:grid;gap:4px}
+.credits p{max-width:80ch}
+footer{margin-top:56px;padding-top:18px;font-size:.98rem;color:var(--faded);display:grid;gap:6px}
+footer .explicit{font-family:var(--display);font-size:1.7rem;color:var(--rubric)}
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.dl{font-family:var(--caps);font-size:1.25rem;letter-spacing:.03em}
+.size{font-style:italic;font-size:.92rem;color:var(--faded)}
+.prose{display:grid;gap:14px;text-align:left}
+.prose p{max-width:62ch}
+.back{font-family:var(--caps);letter-spacing:.08em}
+.letter p,.latintext p{max-width:64ch;position:relative}
+.salute{font-family:var(--caps);letter-spacing:.06em;color:var(--lapis);text-align:center;font-size:1.15rem}
+.n{font-family:var(--caps);color:var(--rubric);font-size:.95rem;margin-right:.35em}
+.fn{font-size:.72em;vertical-align:super;line-height:0;text-decoration:none;color:var(--rubric);padding:0 .12em}
+.notes{text-align:left;max-width:64ch;margin:0 auto;padding-left:1.6em;display:grid;gap:10px;font-size:1.02rem}
+.notes li::marker{font-family:var(--caps);color:var(--rubric)}
+.notes a[aria-label]{text-decoration:none}
+.latintext{font-style:italic}
+.latintext .salute,.latintext .n{font-style:normal}
+:target{background:rgba(255,246,220,.6);outline:1px solid var(--ruling);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Cassiodorus · Variae I.10</div>
+  <h1>The King to Boethius, on Bad Coin</h1>
+  <div class="fleuron" aria-hidden="true">❧ ❧ ❧</div>
+  <p class="lede">Some time between 507 and 511 the household guards of King Theoderic complained that their pay was short: the gold coins were light, and the count was wrong too. The king sent the matter to Boethius. The letter was drafted for the king by Cassiodorus, and it is what happens when one learned man writes to another about a payroll fraud. It praises arithmetic, finds the age of the world inside a gold coin, and ends with an argument any auditor would recognise: a solidus that has been clipped is no longer a solidus.</p>
+</header>
+
+<section aria-labelledby="text-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="text-h"><span class="latin">Epistula</span>The letter</h2>
+  <div class="prose letter">
+    <p class="salute">King Theoderic to Boethius, Illustrious Man and Patrician</p>
+
+    <p><span class="n">1</span> Justice is owed to all peoples alike, and it keeps the dignity of its name only if it runs with an even measure through the great and the humble. Yet those who never leave the service of the palace ask for it with more confidence. A man at leisure is given something freely, out of the ruler's generosity; but to one who serves faithfully, his customary pay is rendered as a kind of debt.</p>
+
+    <p><span class="n">2</span> The household guards of the horse and of the foot, who keep unbroken watch over our court, have joined in a single petition to us, as men do when the grievance is great. They complain that from the treasurer of the prefects<a class="fn" href="#n1" id="r1">1</a> they receive, as their regular pay, solidi that are not of full weight, and that they suffer heavy losses in the count as well.<a class="fn" href="#n2" id="r2">2</a> Let Your Prudence, therefore, schooled as it is in the teachings of philosophy, drive wicked falsehood out of the company of truth, so that no one may find it tempting to take anything away from that wholeness.</p>
+
+    <p><span class="n">3</span> For this thing called arithmetic stands, among the uncertainties of the world, on the surest reasoning, and we know it on equal terms with the heavens: a plain order, a beautiful arrangement, a simple knowledge, an unshakeable science, which both holds together the things above and keeps guard over the things of earth. For what is there that has no measure, or goes beyond weight?<a class="fn" href="#n3" id="r3">3</a> It embraces all things, it governs all things, and everything takes its beauty from this, that it is known to lie under its measure.</p>
+
+    <p><span class="n">4</span> It is a pleasure to observe how the number ten, in the manner of the heavens, both turns back upon itself and is never found to fail.<a class="fn" href="#n4" id="r4">4</a> The reckoning grows on new terms by returning through itself, always added to itself; and though ten never seems to be exceeded, out of small things it has the power to embrace greater ones. Repeated again and again, with the fingers of the hand bent and raised, it comes out always extended; and the more often the count is brought back to its beginning, the more, beyond doubt, it is increased. The sand of the sea, the drops of rain, the bright stars are enclosed in a quantity that can be counted.<a class="fn" href="#n5" id="r5">5</a> For to its Maker every created thing stands under number, and whatever has come into existence cannot be removed from that condition.</p>
+
+    <p><span class="n">5</span> And since it delights us to speak of the more hidden parts of this discipline with those who know them: coins themselves, though constant use makes them seem cheap, deserve notice for the great reasoning with which the ancients put them together. They wished the solidus to be six thousand denarii, plainly so that the shaped roundness of the shining metal, like a golden sun, might fittingly enclose the age of the world.<a class="fn" href="#n6" id="r6">6</a> The number six, which learned antiquity not without cause defines as perfect, it marked with the name of the ounce, which is the first step of measure;<a class="fn" href="#n7" id="r7">7</a> and reckoning the ounce twelve times, in the likeness of the months, they gathered it into the fullness of the pound, after the course of the year.</p>
+
+    <p><span class="n">6</span> O discoveries of the wise! O foresight of our ancestors! It is an exquisite thing, to have marked out what human use requires and at the same time to hold so many secrets of nature in a figure. Rightly, then, is it called a <i>libra</i>, a balance, since it has been weighed out with so much thought about things.<a class="fn" href="#n8" id="r8">8</a> To violate such mysteries, to wish to confound what is so certain: does it not seem a cruel and foul mangling of truth itself? Let trade be carried on in goods; let things be bought by the broad measure to be sold by the narrower.<a class="fn" href="#n9" id="r9">9</a> But let the people have a weight and a measure they can trust, for everything is thrown into disorder if integrity is mixed with fraud.</p>
+
+    <p><span class="n">7</span> What is given to those who labour must certainly not be clipped; from the man of whom faithful service is required, let the payment be rendered undiminished.<a class="fn" href="#n10" id="r10">10</a> Go on: give a solidus, and take something from it, if you can. Hand over a pound, and lessen it a little, if you are able. The very names are known to have provided against this: either you hand them over whole, or you are not paying the things they are called.<a class="fn" href="#n11" id="r11">11</a> You cannot, you simply cannot, give the names of whole things and commit wicked reductions. See to it, then, both that the keeper of the chest has his just customary dues, and that those who have deserved well of us receive what we spend on them as an uncorrupted gift.</p>
+  </div>
+</section>
+
+<section aria-labelledby="notes-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="notes-h"><span class="latin">Notae</span>Notes</h2>
+  <ol class="notes">
+    <li id="n1"><i>ab illo arcario praefectorum</i>. An <i>arcarius</i> was a cashier of the chest of the praetorian prefect, from which officials and soldiers drew their pay. The Latin says only "that treasurer": when Cassiodorus collected his letters he often replaced a name with <i>ille</i>, so we do not know who the man was. <a href="#r1" aria-label="Back to the text">↩</a></li>
+    <li id="n2"><i>in numero gravia se dispendia sustinere</i>. Two complaints, then: the coins are light, and the number comes out wrong. The letter does not say how. A law of Valentinian III of the year 445 dealt with the same two things together, the gold solidus "of full weight" and its price in small change, so the loss "in the count" may have come when gold was turned into bronze. That is a guess. <a href="#r2" aria-label="Back to the text">↩</a></li>
+    <li id="n3">An echo of the Book of Wisdom 11:21: "thou hast ordered all things in measure, and number, and weight." <a href="#r3" aria-label="Back to the text">↩</a></li>
+    <li id="n4"><i>denarius numerus</i>, "the number ten". The word is also the name of the coin in section 5, and the letter plays on it. Counting returns to ten and starts again, as the heavens return on themselves; the bent and raised fingers are the finger-reckoning of the schools. <a href="#r4" aria-label="Back to the text">↩</a></li>
+    <li id="n5">An echo of Ecclesiasticus (Sirach) 1:2: "Who hath numbered the sand of the sea, and the drops of rain, and the days of the world?" Cassiodorus answers that they are numbered. <a href="#r5" aria-label="Back to the text">↩</a></li>
+    <li id="n6">On the figure, see the section below. The six thousand years are the span that some Christian writers gave to the world, a thousand years for each day of creation. Lactantius: "the world must remain in this state through six ages, that is, six thousand years" (<i>Divine Institutes</i> 7.14.9). <a href="#r6" aria-label="Back to the text">↩</a></li>
+    <li id="n7">Six is a perfect number because it is the sum of its own parts: one, two and three. Augustine uses it to explain the six days of creation (<i>City of God</i> 11.30). The link to the ounce is probably this: seventy-two solidi were struck from a pound of gold, so six solidi weighed an ounce. Twelve ounces then make the pound, as twelve months make the year. <a href="#r7" aria-label="Back to the text">↩</a></li>
+    <li id="n8"><i>Libra</i> is both the pound and the pair of scales; <i>trutinata</i>, "weighed out", keeps the figure going. <a href="#r8" aria-label="Back to the text">↩</a></li>
+    <li id="n9"><i>emantur late, quae vendantur angustius</i>, literally "let things be bought widely that are to be sold more narrowly." Buy wholesale and sell retail, or buy cheap and sell dear: either way the merchant's margin is honest, and tampering with the measure is not. <a href="#r9" aria-label="Back to the text">↩</a></li>
+    <li id="n10">The manuscripts read <i>sed … compensatio imminuta praestetur</i>, which taken strictly says the opposite ("let reduced payment be given"). Mommsen printed it but noted that he would prefer <i>nec</i>, "nor let reduced payment be given." The translation gives the sense the sentence must have. <a href="#r10" aria-label="Back to the text">↩</a></li>
+    <li id="n11"><i>Solidus</i> means "whole" or "solid", and a <i>libra</i> is a full pound. The names themselves promise that nothing is missing. <a href="#r11" aria-label="Back to the text">↩</a></li>
+  </ol>
+</section>
+
+<section aria-labelledby="puzzle-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="puzzle-h"><span class="latin">De sex milibus denariorum</span>The six thousand denarii</h2>
+  <div class="prose">
+    <p>"They wished the solidus to be six thousand denarii." Thomas Hodgkin, who made the first English version of these letters in 1886, called this "the most interesting but most puzzling sentence" in the letter. The silver denarius of the early empire was a substantial coin, and no reckoning he knew would put six thousand of them, or of anything else called a denarius, into one gold solidus. He left the question open.</p>
+    <p>The text is not at fault. Mommsen's edition records no variant in the figure.</p>
+    <p>What has changed since Hodgkin is the understanding of how money was counted in the fifth and sixth centuries. The gold solidus was the fixed point. Small change was bronze, and it was reckoned in <i>nummi</i>, tiny coins of which thousands went to the solidus. The bronze of Theoderic's own Italy came in pieces of 40, 20, 10 and 5 nummi. In 445 a law of Valentinian III forbade anyone to sell a solidus for less than 7,000 nummi when the money-changer had paid 7,200 for it. So a solidus worth some thousands of small units is exactly what one expects. The questions are what Cassiodorus meant by a denarius, and when the rate was 6,000.</p>
+    <p>There are three answers in the scholarship, and they do not agree.</p>
+    <p><b>The denarius is the nummus, and 6,000 was a real rate in the West.</b> Luciana Cuppo Csaki, in the one article devoted to this letter (1987), holds that in the sixth century the two words were used for the same thing. She points to silver coins struck in Italy and marked 250, 125 and 120: if the piece marked 250 was a twenty-fourth of a solidus, the solidus was 6,000. Philip Grierson drew the same inference from those coins, as she reports him. Hodgkin's own history of the period gives the same rate in a note on the coinage: "the Solidus Aureus contained 6,000 Nummi." The weakness is that the marked silver belongs to Justinian's reconquest, a generation after the letter.</p>
+    <p><b>It was an old rate, as the letter says.</b> Cassiodorus credits the figure to "the ancients". Grierson noted in 1959 that he "refers this to no specific date, but there is independent evidence that the value stood at this figure some time in the fourth century." Ernst Stein and Jean-Pierre Callu, as Cuppo Csaki reports them, also placed it well before Cassiodorus's time, Callu under the dynasty of Valentinian.</p>
+    <p><b>The denarius is two nummi, and the rate is 12,000.</b> Michael Hendy (1985), again as reported, took the western denarius to be worth two nummi and the sentence to be "a valid observation of the contemporary situation". On this view the same silver coin marked 250 is a half-piece, a forty-eighth of the solidus, and the sum doubles.</p>
+    <p>So the dispute comes down to a single small silver coin and whether it is a whole or a half. This page cannot settle it. Of the works named here, only Cuppo Csaki's article and the notes to Grierson's were read for it; Hendy, Stein and Callu are reported at second hand.</p>
+    <p>The rest of the passage is firmer. The world's six thousand years, the perfection of six, six solidi to the ounce, twelve ounces to the pound: each can be matched in other writers or in the coinage itself. Whatever the rate, Cassiodorus's point is that the system was built on number, and that to shave a coin is to falsify a statement.</p>
+    <p>Two other things are not known. Nobody can say how the solidi were made light: clipping, debased gold and false weights have each been suggested. And nobody knows in what capacity Boethius was asked to look into it. Hermann Usener thought he must have held the office that oversaw the coinage. Mommsen thought the letter was written to a private man, chosen because he could be trusted to put the coins on the scales.</p>
+  </div>
+</section>
+
+<section aria-labelledby="latin-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="latin-h"><span class="latin">Textus</span>The Latin</h2>
+  <div class="prose latintext" lang="la">
+    <p class="salute">Boethio v. i. atque patricio Theodericus rex</p>
+    <p><span class="n">1</span> Licet universis populis generalis sit impendenda iustitia, quae sic nominis sui obtinet dignitatem, si aequabili moderatione per potiores currat et humiles, confidentius tamen illam expetunt, qui a palatii militia non recedunt. otioso enim gratuite praestatur aliquid munificentia principali; consuetudo autem quodam debito redditur fideliter obsequenti.</p>
+    <p><span class="n">2</span> Domestici partis equitum et peditum, qui nostrae aulae videntur iugiter excubare, quod ex magnis fieri doloribus solet, adunata nobis supplicatione conquesti sunt ab illo arcario praefectorum pro emolumentis sollemnibus nec integri ponderis solidos percipere et in numero gravia se dispendia sustinere. Quapropter prudentia vestra lectionibus erudita dogmaticis scelestam falsitatem a consortio veritatis eiciat, ne cui sit appetibile aliquid de illa integritate subducere.</p>
+    <p><span class="n">3</span> Haec enim quae appellatur arithmetica inter ambigua mundi certissima ratione consistit, quam cum caelestibus aequaliter novimus: evidens ordo, pulchra dispositio, cognitio simplex, immobilis scientia, quae et superna continet et terrena custodit. quid est enim quod aut mensuram non habeat aut pondus excedat? omnia complectitur, cuncta moderatur et universa hinc pulchritudinem capiunt, quia sub modo ipsius esse noscuntur.</p>
+    <p><span class="n">4</span> Iuvat inspicere, quemadmodum denarius numerus more caeli et in se revolvitur et numquam deficiens invenitur. crescit nova condicione per se redeundo addita sibi semper ipsa calculatio et, cum denarius non videatur excedi, ex modicis praevalet maiora complecti. hoc saepe repetitum inflexis manualibus digitis et erectis redditur semper extensum, et quanto ad principium suum supputatio reducitur, tanto amplius indubitanter augetur. quantitate numerabili harena maris, guttae pluviarum, stellae lucidae concluduntur. auctori quippe suo omnis creatura sub numero est et quicquid ad existentiam pervenit, a tali non potest condicione dimoveri.</p>
+    <p><span class="n">5</span> Et quoniam delectat nos secretiora huius disciplinae cum scientibus loqui, pecuniae ipsae quamvis usu celeberrimo viles esse videantur, animadvertendum est quanta tamen a veteribus ratione collectae sunt. sex milia denariorum solidum esse voluerunt, scilicet ut radiantis metalli formata rotunditas aetatem mundi, quasi sol aureus, convenienter includeret. senarium vero, quem non inmerito perfectum antiquitas docta definit, unciae, qui mensurae primus gradus est, appellatione signavit, quam duodecies similitudine mensium computatam in librae plenitudinem ad anni curricula collegerunt.</p>
+    <p><span class="n">6</span> O inventa prudentium! o provisa maiorum! exquisita res est, quae et usui humano necessaria distingueret et tot arcana naturae figuraliter contineret. merito ergo dicitur libra, quae tanta rerum est consideratione trutinata. talia igitur secreta violare, sic certissima velle confundere, nonne veritatis ipsius videtur crudelis ac foeda laceratio? exerceantur negotiationes in mercibus: emantur late, quae vendantur angustius: constet populis pondus ac mensura probabilis, quia cuncta turbantur, si integritas cum fraudibus misceatur.</p>
+    <p><span class="n">7</span> Mutilari certe non debet, quod laborantibus datur: sed a quo actus fidelis exigitur, compensatio imminuta praestetur. da certe solidum et aufer inde, si praevales: trade libram, et aliquid, si potes, imminue. contra ista nominibus ipsis constat esse provisum: aut integra tribuis aut non ipsa quae dicuntur exsolvis. non potestis omnimodo, non potestis nomina integritatum dare et scelestas imminutiones efficere. providete itaque, ut et arbiter arcae habeat iustas consuetudines suas, et quod bene meritis impendimus, incorrupto munere consequantur.</p>
+  </div>
+</section>
+
+<section aria-labelledby="about-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="about-h"><span class="latin">De hac pagina</span>About this page</h2>
+  <div class="prose">
+    <p>The Latin is Theodor Mommsen's text of 1894 (<i>Cassiodori Senatoris Variae</i>, Monumenta Germaniae Historica, Auctores antiquissimi 12, pp. 18–20), which is in the public domain. It was checked word for word against the page images of that edition at the <a href="https://archive.org/details/cassiodorisenato12cass">Internet Archive</a>. Section numbers are Mommsen's. Mommsen dates the letter to 507–511, the years when Cassiodorus was drafting the king's letters as quaestor; nothing in it allows a closer date. Nearly all the manuscripts spell the name <i>Boetio</i>.</p>
+    <p>One reading is worth knowing. The guards in section 2 are <i>domestici partis equitum et peditum</i> in the better manuscripts, "household troops of the horse and foot divisions". Most manuscripts have <i>patres</i>, "fathers", and that is what Hodgkin had in front of him when he asked what the title could mean.</p>
+    <p>The translation was made by Claude, an AI model, from the Latin. Thomas Hodgkin's condensed version of 1886 was read; no other English translation was consulted. The notes and the section on the coinage rest on a small number of sources, named where they are used, and some scholars' views are given at second hand, as the text says. Neither the translation nor the notes have been reviewed by a human Latinist or numismatist; use them with that in mind.</p>
+    <p>Works used: Thomas Hodgkin, <i>The Letters of Cassiodorus</i> (1886) and <i>Italy and Her Invaders</i>, vol. 3; Luciana Cuppo Csaki, "Variarum I.X of Cassiodorus as a Program of Monetary Policy", <i>Florilegium</i> 9 (1987), 53–64; Philip Grierson, "The Tablettes Albertini and the Value of the Solidus in the Fifth and Sixth Centuries A.D.", <i>Journal of Roman Studies</i> 49 (1959), 73–80 (notes only); Novel 16 of Valentinian III in Paul Meyer's edition (1905); Theodor Mommsen, "Ostgothische Studien" (1889).</p>
+    <p>The translation and notes are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>: you may copy, share and adapt them for non-commercial purposes, with credit. The Latin text is in the public domain.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="explicit">Explicit</span>
+  <a class="back" href="../">Cassiodorus</a>
+  <a class="back" href="../../">Minds of the Middle Ages</a>
+  <span>Created by Chris Duffy with Claude Code</span>
+</footer>
+
+</div>
+</body>
+</html>
