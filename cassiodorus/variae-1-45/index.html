@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The King to Boethius, on Two Clocks · Minds of the Middle Ages</title>
+<meta name="description" content="Cassiodorus, Variae 1.45: King Theoderic asks Boethius to have a sundial and a water clock made for the king of the Burgundians. A new English translation with notes and the Latin text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica+SC&family=IM+Fell+Great+Primer+SC&display=swap" rel="stylesheet">
+<style>
+/* Layout: a centered leaf of a university manuscript. Aged parchment, red ruling, blackletter rubrics, Fell-type body, red-and-blue lombard initials. One visual world, single theme by choice. */
+:root{
+  --vellum:#e8d9b5;
+  --ink:#3a2817;          /* iron-gall brown */
+  --faded:#6e5636;
+  --rubric:#9e2a17;       /* vermilion */
+  --lapis:#1f3f7a;        /* ultramarine */
+  --gilt:#a8843c;
+  --ruling:rgba(158,42,23,.28);
+  --display:"UnifrakturMaguntia","Old English Text MT",serif;   /* initial letter and Explicit only */
+  --heading:"IM Fell Great Primer SC","IM Fell English SC",Garamond,Georgia,serif;
+  --body:"IM Fell English",Garamond,Georgia,serif;
+  --caps:"IM Fell English SC","IM Fell DW Pica SC",Garamond,Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:#2b2015}
+body{
+  margin:0;color:var(--ink);font-family:var(--body);font-size:1.12rem;line-height:1.62;text-align:center;
+  background-color:var(--vellum);
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(255,248,225,.55) 0%, rgba(255,248,225,0) 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(92,58,22,.42) 100%),
+    radial-gradient(circle at 12% 18%, rgba(140,96,40,.16) 0 6%, transparent 9%),
+    radial-gradient(circle at 86% 64%, rgba(140,96,40,.13) 0 5%, transparent 8%),
+    radial-gradient(circle at 70% 8%, rgba(140,96,40,.10) 0 3%, transparent 5%),
+    radial-gradient(circle at 22% 82%, rgba(120,80,30,.12) 0 4%, transparent 7%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-attachment:fixed,fixed,scroll,scroll,scroll,scroll,scroll;
+}
+a{color:var(--lapis);text-decoration-color:rgba(31,63,122,.45);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--rubric);outline-offset:2px}
+.wrap{
+  max-width:960px;margin:0 auto;padding:0 56px 72px;position:relative;
+  background:
+    linear-gradient(var(--ruling),var(--ruling)) 28px 0/1px 100% no-repeat,
+    linear-gradient(var(--ruling),var(--ruling)) 34px 0/1px 100% no-repeat,
+    linear-gradient(var(--ruling),var(--ruling)) calc(100% - 28px) 0/1px 100% no-repeat,
+    linear-gradient(var(--ruling),var(--ruling)) calc(100% - 34px) 0/1px 100% no-repeat;
+}
+@media (max-width:640px){.wrap{padding:0 22px 56px;background:none}}
+header{padding:64px 0 28px;display:grid;gap:14px;justify-items:center}
+.kicker{font-family:var(--caps);font-size:1rem;letter-spacing:.12em;color:var(--rubric)}
+h1,h2,h3{font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-family:var(--heading);font-size:clamp(2.4rem,6.4vw,4.1rem);letter-spacing:.02em;color:var(--rubric);text-shadow:0 1px 0 rgba(255,240,210,.5)}
+h2{font-family:var(--heading);font-size:2.05rem;letter-spacing:.02em;color:var(--rubric)}
+h3{font-family:var(--caps);font-size:1.3rem;color:var(--lapis);letter-spacing:.03em}
+.latin{display:block;font-family:var(--caps);font-size:.95rem;letter-spacing:.14em;color:var(--faded);margin-bottom:4px}
+p{margin:0 auto;max-width:60ch}
+.lede{font-size:1.2rem;text-align:left;max-width:56ch}
+.lede::first-letter{
+  float:left;font-family:var(--display);font-size:4.4rem;line-height:.8;padding:8px 10px 4px 8px;margin:4px 12px 0 0;
+  color:var(--lapis);border:1.5px solid var(--rubric);outline:1px solid var(--rubric);outline-offset:3px;background:rgba(255,246,220,.45)
+}
+.fleuron{color:var(--rubric);font-size:1.4rem;letter-spacing:.6em;padding-left:.6em}
+section{padding:44px 0 0;display:grid;gap:18px;justify-items:center}
+section > *{width:100%}
+.rule{height:9px;max-width:520px;margin:0 auto;border-top:1px solid var(--rubric);border-bottom:1px solid var(--rubric);opacity:.55}
+
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.work{
+  padding:20px 18px;display:grid;gap:8px;align-content:start;justify-items:center;
+  border:1px solid rgba(110,86,54,.45);outline:1px solid rgba(110,86,54,.25);outline-offset:-6px;
+  background:rgba(255,246,220,.28)
+}
+.pill{font-family:var(--caps);font-size:.9rem;letter-spacing:.1em}
+.pill::before,.pill::after{content:" ❦ ";font-size:.8em}
+.pill.live{color:var(--lapis)}
+.pill.soon{color:var(--rubric)}
+.credits{font-size:.95rem;color:var(--faded);display:grid;gap:4px}
+.credits p{max-width:80ch}
+footer{margin-top:56px;padding-top:18px;font-size:.98rem;color:var(--faded);display:grid;gap:6px}
+footer .explicit{font-family:var(--display);font-size:1.7rem;color:var(--rubric)}
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.dl{font-family:var(--caps);font-size:1.25rem;letter-spacing:.03em}
+.size{font-style:italic;font-size:.92rem;color:var(--faded)}
+.prose{display:grid;gap:14px;text-align:left}
+.prose p{max-width:62ch}
+.back{font-family:var(--caps);letter-spacing:.08em}
+.letter p,.latintext p{max-width:64ch;position:relative}
+.salute{font-family:var(--caps);letter-spacing:.06em;color:var(--lapis);text-align:center;font-size:1.15rem}
+.n{font-family:var(--caps);color:var(--rubric);font-size:.95rem;margin-right:.35em}
+.fn{font-size:.72em;vertical-align:super;line-height:0;text-decoration:none;color:var(--rubric);padding:0 .12em}
+.notes{text-align:left;max-width:64ch;margin:0 auto;padding-left:1.6em;display:grid;gap:10px;font-size:1.02rem}
+.notes li::marker{font-family:var(--caps);color:var(--rubric)}
+.notes a[aria-label]{text-decoration:none}
+.latintext{font-style:italic}
+.latintext .salute,.latintext .n{font-style:normal}
+:target{background:rgba(255,246,220,.6);outline:1px solid var(--ruling);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Cassiodorus · Variae I.45</div>
+  <h1>The King to Boethius, on Two Clocks</h1>
+  <div class="fleuron" aria-hidden="true">❧ ❧ ❧</div>
+  <p class="lede">Gundobad, king of the Burgundians, wanted two clocks from Italy: a sundial, and a water clock that would tell the hours at night. He asked his neighbour Theoderic, and Theoderic passed the order to Boethius, then perhaps twenty-five years old. The letter Cassiodorus drafted for the king is a reference for a young scholar, a hymn to the engineer, and a piece of foreign policy. It says plainly why a king should trouble himself about toys: let foreign peoples see what kind of men Rome still has.</p>
+</header>
+
+<section aria-labelledby="text-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="text-h"><span class="latin">Epistula</span>The letter</h2>
+  <div class="prose letter">
+    <p class="salute">King Theoderic to Boethius, Illustrious Man and Patrician</p>
+
+    <p><span class="n">1</span> What neighbouring kings presume to ask of us is not to be scorned,<a class="fn" href="#n1" id="r1">1</a> since small things often achieve more than great riches can win. Often what arms cannot bring about, delightful pleasures impose. So let it be for the commonwealth even when we seem to be at play. For we seek out pleasant things precisely so that through them we may accomplish serious ones.</p>
+
+    <p><span class="n">2</span> The lord of the Burgundians, then, has earnestly asked us to send him a clock that is regulated by water flowing in measure, and one that is marked off by catching the light of the immense sun, together with men who know how to work them,<a class="fn" href="#n2" id="r2">2</a> so that, as they enjoy the delights they have been granted, what is daily to us may seem a miracle to them. And rightly they long to see what astonishes them in the reports of their envoys.</p>
+
+    <p><span class="n">3</span> We have learned that you, fattened on much learning, know this subject so well that you have drunk at the very fountain of the disciplines the arts which are commonly practised in ignorance. For you entered the schools of the Athenians from far away,<a class="fn" href="#n3" id="r3">3</a> and mingled the toga with the choirs of the men in Greek cloaks, so that you have made the doctrines of the Greeks into Roman teaching. You have learned with what depth speculative philosophy is pondered with its parts, and by what reasoning practical philosophy is learned with its division,<a class="fn" href="#n4" id="r4">4</a> bringing to the senators of Romulus whatever singular thing the sons of Cecrops had made for the world.<a class="fn" href="#n5" id="r5">5</a></p>
+
+    <p><span class="n">4</span> Through your translations Pythagoras the musician and Ptolemy the astronomer are read as Italians; Nicomachus the arithmetician and Euclid the geometer are heard as Ausonians; Plato the theologian and Aristotle the logician dispute in the voice of Quirinus;<a class="fn" href="#n6" id="r6">6</a> and Archimedes the engineer you have given back to the Sicilians as a Latin.<a class="fn" href="#n7" id="r7">7</a> Whatever disciplines or arts eloquent Greece brought forth through single men, Rome has received in her ancestral tongue with you alone as their author. You have made them so brilliant by the splendour of your words, so distinguished by the exactness of your language, that they too might have preferred your work to their own, had they known both tongues.</p>
+
+    <p><span class="n">5</span> You entered the art we have just named, renowned among the noble disciplines, through the four doors of mathematics.<a class="fn" href="#n8" id="r8">8</a> By the light of your mind, as the books of the authors invited you, you came to know it where it sits in the inner chambers of nature: an art whose habit is to know hard things, and whose purpose is to show wonders. It labours to show things that men are amazed to see happen; in a marvellous way, by reversing nature, it makes the deed beyond belief even while it shows the sight to the eyes. It makes waters rising from the depths fall headlong, fire run by weights, instruments sound with voices not their own; it fills pipes with breath from elsewhere, so that small things can sing by art.<a class="fn" href="#n9" id="r9">9</a></p>
+
+    <p><span class="n">6</span> Through it we see the defences of cities already tottering rise suddenly with such strength that the side found hopeless in force is made the stronger by the help of machines. Wet works are dried out in sea water, and things that have set hard are loosened by ingenious arrangement.<a class="fn" href="#n10" id="r10">10</a> Metals bellow; a bronze Diomedes blows his trumpet deep; a bronze serpent hisses; counterfeit birds twitter;<a class="fn" href="#n11" id="r11">11</a> and things that know no voice of their own are found to give out the sweetness of song.</p>
+
+    <p><span class="n">7</span> These are small things to tell of an art that is allowed to imitate the heavens. It has made a second sun run its course in the sphere of Archimedes;<a class="fn" href="#n12" id="r12">12</a> it has fashioned another circle of the zodiac by human design; by the light of art it has shown the moon recovering from her eclipse; and it has set turning, with a motion too fine to be caught, a little machine pregnant with the world, a heaven one can carry, an epitome of all things, a mirror of nature in the likeness of the sky. So it is with the stars: we know their course, yet our eyes deceive us and we do not see them move forward. There is a kind of standing still in their passing, and what you know by true reasoning to run swiftly, you do not see move.</p>
+
+    <p><span class="n">8</span> What must it be for a man actually to make this, when even to have understood it can be a marvel? Since, therefore, the knowledge of such things adorns you and deserves praise, send us the clocks, at public expense and at no cost to yourself. Let the first be the kind in which a pointer, the indicator of the day,<a class="fn" href="#n13" id="r13">13</a> shows the hours by its little shadow. So a rod, motionless and small, completes the course that the sun in all its wonderful size runs through, and keeps pace with the flight of the sun, though it knows no motion at all.</p>
+
+    <p><span class="n">9</span> If the stars could feel, they would envy such things, and perhaps turn aside from their path so as not to be made a plaything of. Where is that singular miracle of the hours that come from the light, if a shadow shows them too? Where is the celebrated unfailing revolution, if metals do the same, held fast in a single place for ever? O the priceless power of art, which, while it says it is only playing, is able to make the secrets of nature public!</p>
+
+    <p><span class="n">10</span> Let the second be the kind in which the hour is known without the rays of the sun, dividing the nights into parts. So as to owe nothing to the stars, it turns the reckoning of the sky over to the flow of waters, and by their movements shows what revolves in the heavens; and art, conceived in bold presumption, grants to the elements what the condition of their origin denied them. All the disciplines, all the labour of the wise, seek to know the power of nature, so far as they are able. Mechanics alone tries to imitate nature by contrary means and, if it may be said, in some things even strives to surpass her. It is known to have made Daedalus fly; it has made an iron Cupid hang in the temple of Diana with no fastening at all;<a class="fn" href="#n14" id="r14">14</a> today it makes the mute sing, the senseless live, the immovable move.</p>
+
+    <p><span class="n">11</span> The engineer, if it may be said, is almost nature's partner: he unlocks what is hidden, turns about what is plain, plays with miracles, and counterfeits so beautifully that what nobody doubts to be contrived is taken for the truth. Since we know that you have read of these things with particular care, you will make haste to send us the clocks we have described as quickly as you can, so that you may make yourself known in that part of the world which you could not otherwise reach.</p>
+
+    <p><span class="n">12</span> Through you let foreign peoples learn that our noblemen are men of the kind they read of as authors.<a class="fn" href="#n15" id="r15">15</a> How often will they refuse to believe what they have seen! How often will they take this truth for the dreams of a game! And when they have recovered from their astonishment, they will not dare to call themselves our equals, knowing that among us wise men have devised such things.</p>
+  </div>
+</section>
+
+<section aria-labelledby="notes-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="notes-h"><span class="latin">Notae</span>Notes</h2>
+  <ol class="notes">
+    <li id="n1"><i>praesumptionis gratia</i>, "by way of presumption": the kings take a liberty in asking. What entitled Gundobad to take it is not said here, but the covering letter to him says that his favour (<i>vestra gratia</i>) "is joined to us by marriage-alliance too" (<i>Variae</i> 1.46.2). <a href="#r1" aria-label="Back to the text">↩</a></li>
+    <li id="n2">The Latin has a single <i>horologium</i> with two descriptions, "which is regulated by water … and which is marked off by … the sun", but section 8 asks for <i>horologia</i>, two clocks, and describes them one after the other. <i>cum magistris rerum</i>, literally "with masters of the things": the clocks were to travel with men who could set them up and keep them going. The covering letter to Gundobad says they are sent "with their operators", and adds: "Have in your own country what you once saw in the city of Rome" (<i>Variae</i> 1.46.1–2). <a href="#r2" aria-label="Back to the text">↩</a></li>
+    <li id="n3"><i>Atheniensium scholas longe positus introisti</i>: "placed far off, you entered the schools of the Athenians." Thomas Hodgkin pointed out in 1886 that the words do not mean that Boethius studied at Athens. The compliment is that he got there without going, through books. <a href="#r3" aria-label="Back to the text">↩</a></li>
+    <li id="n4"><i>speculativa … activa</i>: the two halves of philosophy, the theoretical and the practical, each with its own subdivisions. <a href="#r4" aria-label="Back to the text">↩</a></li>
+    <li id="n5">The Cecropidae, "sons of Cecrops" (the legendary first king of Athens), are the Athenians. The letter keeps finding new names for Romans and Italians: "senators of Romulus" here, then "Italians", "Ausonians", "the voice of Quirinus" (the deified Romulus) and "Latin". In section 4 the Greek authors themselves become these things: they "are read as Italians" and "heard as Ausonians". A few manuscripts have <i>Italiae</i>, "in Italy", for <i>Itali</i>. <a href="#r5" aria-label="Back to the text">↩</a></li>
+    <li id="n6">The list, and what survives of it, is discussed in the section below. <a href="#r6" aria-label="Back to the text">↩</a></li>
+    <li id="n7"><i>mechanicum etiam Archimedem Latialem Siculis reddidisti</i>. Archimedes was a Sicilian, of Syracuse. Boethius has handed him back to his own people, but now speaking Latin. <a href="#r7" aria-label="Back to the text">↩</a></li>
+    <li id="n8"><i>Tu artem praedictam</i>, "the art mentioned before", is mechanics, last named with Archimedes. <i>per quadrifarias mathesis ianuas</i>, "through the fourfold doors of mathematics": the four mathematical arts, music, astronomy, arithmetic and geometry, the four that open section 4. The letter seems to mean that mechanics is reached through all four. <a href="#r8" aria-label="Back to the text">↩</a></li>
+    <li id="n9">Probably water-lifting devices, automata driven by weights, and organs blown by water or bellows. <i>minuta</i>, "small things", is strange; Cujas proposed <i>musica</i>, "so that they can sing music by art". The translation keeps the transmitted word. <a href="#r9" aria-label="Back to the text">↩</a></li>
+    <li id="n10"><i>madentes fabricae in aqua marina siccantur: dura cum fuerint, ingeniosa dispositione solvuntur</i>. The first clause may refer to building in the sea behind barriers that keep the water out; the second to heavy masses moved or broken up by machinery. Both are guesses, and the translation stays close to the Latin. <a href="#r10" aria-label="Back to the text">↩</a></li>
+    <li id="n11">Sounding statues and singing mechanical birds were stock wonders of ancient engineering. Which works, if any in particular, Cassiodorus had in mind has not been identified for this page. <a href="#r11" aria-label="Back to the text">↩</a></li>
+    <li id="n12">The sphere of Archimedes was a working model of the heavens that Marcellus brought to Rome after the capture of Syracuse. Cicero describes it in <i>On the Republic</i> 1.21–22: a single turning drove the sun, the moon and the five planets in their different courses, and it showed the eclipses. <a href="#r12" aria-label="Back to the text">↩</a></li>
+    <li id="n13"><i>stilus diei index</i>. Several of the better manuscripts have <i>iudex</i>, "the judge of the day", for <i>index</i>, "the indicator"; Mommsen prints <i>index</i>. <a href="#r13" aria-label="Back to the text">↩</a></li>
+    <li id="n14">Augustine tells of an iron image in a temple that hung in mid-air, held between lodestones set in the floor and the ceiling, so that people who did not know took it for the power of a god (<i>City of God</i> 21.6). He does not name the temple or the figure. <a href="#r14" aria-label="Back to the text">↩</a></li>
+    <li id="n15"><i>tales nos habere nobiles, quales leguntur auctores</i>, literally "that we have nobles such as authors are read to be". The Roman aristocrats of the Gothic court are the equals of the classics. <a href="#r15" aria-label="Back to the text">↩</a></li>
+  </ol>
+</section>
+
+<section aria-labelledby="list-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="list-h"><span class="latin">Translationibus tuis</span>What Boethius had translated</h2>
+  <div class="prose">
+    <p>Section 4 is a contemporary account of Boethius's work as a translator, written while he was still young. It pairs each Greek author with an art: Pythagoras with music, Ptolemy with astronomy, Nicomachus with arithmetic, Euclid with geometry, Plato with theology, Aristotle with logic, and Archimedes with mechanics.</p>
+    <p>Part of it can be checked. Boethius's text-books on arithmetic and on music survive (the arithmetic, at least, is closely based on its Greek model rather than a straight translation), and his translations of Aristotle's logic, with his commentaries on it, are the bulk of his work. Cassiodorus himself confirms three items in his <i>Institutes</i>: that Boethius gave the Romans Nicomachus's arithmetic in Latin, that "the same eminent man Boethius" put Euclid into Latin, and that he expounded Aristotle's <i>On Interpretation</i> in six books.</p>
+    <p>For the rest there is nothing. In the same work Cassiodorus names Ptolemy as the chief of the Greek astronomers, and recommends Latin books on music by other men, without a word of Boethius in either place. No Ptolemy, no Plato and no Archimedes by Boethius survives. A letter of compliment written in the king's name need not be an inventory. It may count work that was planned or begun, or round off a pattern, one Greek author for each art. It is still a contemporary witness to what Boethius was known to be doing, and to how far it had already made his name.</p>
+    <p>The letter promises that the clocks will make him known "in that part of the world which you could not otherwise reach". As things turned out, his name would travel a good deal further than Burgundy.</p>
+  </div>
+</section>
+
+<section aria-labelledby="latin-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="latin-h"><span class="latin">Textus</span>The Latin</h2>
+  <div class="prose latintext" lang="la">
+    <p class="salute">Boethio v. i. patricio Theodericus rex</p>
+    <p><span class="n">1</span> Spernenda non sunt quae a vicinis regibus praesumptionis gratia postulantur, dum plerumque res parvae plus praevalent praestare quam magnae possunt optinere divitiae. frequenter enim quod arma explere nequeunt, oblectamenta suavitatis imponunt. sit ergo pro re publica et cum ludere videmur. nam ideo voluptuosa quaerimus, ut per ipsa seria compleamus.</p>
+    <p><span class="n">2</span> Burgundionum itaque dominus a nobis magnopere postulavit, ut horologium, quod aquis sub modulo fluentibus temperatur et quod solis immensi comprehensa illuminatione distinguitur, cum magistris rerum ei transmittere deberemus: quatenus impetratis delectationibus perfruendo, quod nobis cottidianum, illis videatur esse miraculum. merito siquidem respicere cupiunt, quod legatorum suorum relationibus obstupescunt.</p>
+    <p><span class="n">3</span> Hoc te multa eruditione saginatum ita nosse didicimus, ut artes, quas exercent vulgariter nescientes, in ipso disciplinarum fonte potaveris. sic enim Atheniensium scholas longe positus introisti, sic palliatorum choris miscuisti togam, ut Graecorum dogmata doctrinam feceris esse Romanam. didicisti enim, qua profunditate cum suis partibus speculativa cogitetur, qua ratione activa cum sua divisione discatur: deducens ad Romuleos senatores quicquid Cecropidae mundo fecerant singulare.</p>
+    <p><span class="n">4</span> Translationibus enim tuis Pythagoras musicus, Ptolemaeus astronomus leguntur Itali: Nicomachus arithmeticus, geometricus Euclides audiuntur Ausonii: Plato theologus, Aristoteles logicus Quirinali voce disceptant: mechanicum etiam Archimedem Latialem Siculis reddidisti. et quascumque disciplinas vel artes facunda Graecia per singulos viros edidit, te uno auctore patrio sermone Roma suscepit. quos tanta verborum luculentia reddidisti claros, tanta linguae proprietate conspicuos, ut potuissent et illi opus tuum praeferre, si utrumque didicissent.</p>
+    <p><span class="n">5</span> Tu artem praedictam ex disciplinis nobilibus notam per quadrifarias mathesis ianuas introisti. tu illam in naturae penetralibus considentem, auctorum libris invitantibus, cordis lumine cognovisti, cui ardua nosse usus, miracula monstrare propositum est. molitur ostendere, quod obstupescant homines evenisse miroque modo naturis conversis facti detrahit fidem, cum ostentet et oculis visionem. facit aquas ex imo surgentes praecipites cadere, ignem ponderibus currere, organa extraneis vocibus insonare, et peregrinis flatibus calamos complet, ut minuta possint arte cantare.</p>
+    <p><span class="n">6</span> Videmus per eam defensiones iam nutantium civitatum subito tali firmitate consurgere, ut machinamentorum auxiliis superior reddatur, qui desperatus viribus invenitur. madentes fabricae in aqua marina siccantur: dura cum fuerint, ingeniosa dispositione solvuntur. metalla mugiunt, Diomedes in aere gravius bucinat, aeneus anguis insibilat, aves simulatae fritinniunt et quae vocem propriam nesciunt habere, dulcedinem probantur emittere cantilenae.</p>
+    <p><span class="n">7</span> Parva de illa referimus, cui caelum imitari fas est. haec fecit secundum solem in Archimedis sphaera decurrere: haec alterum zodiacum circulum humano consilio fabricavit: haec lunam defectu suo reparabilem artis illuminatione monstravit parvamque machinam gravidam mundo, caelum gestabile, compendium rerum, speculum naturae ad speciem aetheris indeprehensibili mobilitate volutavit. sic astra, quorum licet cursum sciamus, fallentibus tamen oculis prodire non cernimus: stans quidam in illis transitus est et quae velociter currere vera ratione cognoscis, se movere non respicis.</p>
+    <p><span class="n">8</span> Quale est hoc homini etiam facere, quod vel intellexisse potest esse mirabile? quare cum vos ornet talium rerum praedicanda notitia, horologia nobis publicis expensis sine vestro dispendio destinate. primum sit, ubi stilus diei index per umbram exiguam horas consuevit ostendere. radius itaque immobilis et parvus, peragens quod tam miranda solis magnitudo discurrit, et fugam solis aequiperat, quod motum semper ignorat.</p>
+    <p><span class="n">9</span> Inviderent talibus, si astra sentirent, et meatum suum fortasse deflecterent, ne tali ludibrio subiacerent. ubi est illud horarum de lumine venientium singulare miraculum, si has et umbra demonstrat? ubi praedicabilis indefecta rotatio, si hoc et metalla peragunt, quae situ perpetuo continentur? o artis inaestimabilis virtus, quae dum se dicit ludere, naturae praevalet secreta vulgare!</p>
+    <p><span class="n">10</span> Secundum sit, ubi praeter solis radios hora dinoscitur, noctes in partes dividens: quod ut nihil deberet astris, rationem caeli ad aquarum potius fluenta convertit, quarum motibus ostendit, quod caelo volvitur et audaci praesumptione concepta ars elementis confert, quod originis condicio denegavit. universae disciplinae, cunctus prudentium labor naturae potentiam, ut tantum possint, nosse perquirunt: mechanisma solum est, quod illam ex contrariis appetit imitari et, si fas est dicere, in quibusdam etiam nititur velle superare. haec enim fecisse dinoscitur Daedalum volare: haec ferreum Cupidinem in Dianae templo sine aliqua illigatione pendere: haec hodie facit muta cantare, insensata vivere, immobilia moveri.</p>
+    <p><span class="n">11</span> Mechanicus, si fas est dicere, paene socius est naturae, occulta reserans, manifesta convertens, miraculis ludens, ita pulchre simulans, ut quod compositum non ambigitur, veritas aestimetur. haec quia te studiosius legisse cognovimus, praedicta nobis horologia quantocius transmittere maturabis, ut te notum in illa mundi parte facias, ubi aliter pervenire non poteras.</p>
+    <p><span class="n">12</span> Agnoscant per te exterae gentes tales nos habere nobiles, quales leguntur auctores. quotiens non sunt credituri quae viderint? quotiens hanc veritatem lusoria somnia putabunt? et quando fuerint ab stupore conversi, non audebunt se aequales nobis dicere, apud quos sciunt sapientes talia cogitasse.</p>
+  </div>
+</section>
+
+<section aria-labelledby="about-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="about-h"><span class="latin">De hac pagina</span>About this page</h2>
+  <div class="prose">
+    <p>The Latin is Theodor Mommsen's text of 1894 (<i>Cassiodori Senatoris Variae</i>, Monumenta Germaniae Historica, Auctores antiquissimi 12, pp. 39–41), which is in the public domain. It was read from the page images of that edition at the <a href="https://archive.org/details/cassiodorisenato12cass">Internet Archive</a>. Section numbers are Mommsen's. Nearly all the manuscripts spell the name <i>Boetio</i>.</p>
+    <p>Mommsen dates the letter to about 507, following Hermann Usener. Gundobad and Theoderic were on good terms before 508, when Theoderic sent an army into Gaul against the Burgundians and the Franks, and probably again once that war was over. Boethius, born about 482, is here already famous for his learning and already a patrician. Mommsen allows that the letter may instead belong to the years just after the war.</p>
+    <p>The translation was made by Claude, an AI model, from the Latin. Thomas Hodgkin's condensed version of 1886 was read; no other English translation was consulted. Neither the translation nor the notes have been reviewed by a human Latinist; use them with that in mind.</p>
+    <p>Works used: Mommsen's edition, including the covering letter to Gundobad (<i>Variae</i> 1.46), the apparatus, his footnotes quoting Cassiodorus's <i>Institutes</i>, and his introduction on the date; Thomas Hodgkin, <i>The Letters of Cassiodorus</i> (1886); Cassiodorus, <i>Institutes</i> 2.3, 2.4.10, 2.5.10, 2.6.3 and 2.7.3; Cicero, <i>On the Republic</i> 1.21–22; Augustine, <i>City of God</i> 21.6; John Marenbon, "Boethius", <i>Stanford Encyclopedia of Philosophy</i>.</p>
+    <p>The translation and notes are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>: you may copy, share and adapt them for non-commercial purposes, with credit. The Latin text is in the public domain.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="explicit">Explicit</span>
+  <a class="back" href="../">Cassiodorus</a>
+  <a class="back" href="../../">Minds of the Middle Ages</a>
+  <span>Created by Chris Duffy with Claude Code</span>
+</footer>
+
+</div>
+</body>
+</html>
