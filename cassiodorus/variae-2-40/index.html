@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The King to Boethius, on a Lyre Player · Minds of the Middle Ages</title>
+<meta name="description" content="Cassiodorus, Variae 2.40: King Theoderic asks Boethius to choose a lyre player for Clovis, king of the Franks, and writes a small treatise on the power of music. A new English translation with notes and the Latin text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica+SC&family=IM+Fell+Great+Primer+SC&display=swap" rel="stylesheet">
+<style>
+/* Layout: a centered leaf of a university manuscript. Aged parchment, red ruling, blackletter rubrics, Fell-type body, red-and-blue lombard initials. One visual world, single theme by choice. */
+:root{
+  --vellum:#e8d9b5;
+  --ink:#3a2817;          /* iron-gall brown */
+  --faded:#6e5636;
+  --rubric:#9e2a17;       /* vermilion */
+  --lapis:#1f3f7a;        /* ultramarine */
+  --gilt:#a8843c;
+  --ruling:rgba(158,42,23,.28);
+  --display:"UnifrakturMaguntia","Old English Text MT",serif;   /* initial letter and Explicit only */
+  --heading:"IM Fell Great Primer SC","IM Fell English SC",Garamond,Georgia,serif;
+  --body:"IM Fell English",Garamond,Georgia,serif;
+  --caps:"IM Fell English SC","IM Fell DW Pica SC",Garamond,Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:#2b2015}
+body{
+  margin:0;color:var(--ink);font-family:var(--body);font-size:1.12rem;line-height:1.62;text-align:center;
+  background-color:var(--vellum);
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(255,248,225,.55) 0%, rgba(255,248,225,0) 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(92,58,22,.42) 100%),
+    radial-gradient(circle at 12% 18%, rgba(140,96,40,.16) 0 6%, transparent 9%),
+    radial-gradient(circle at 86% 64%, rgba(140,96,40,.13) 0 5%, transparent 8%),
+    radial-gradient(circle at 70% 8%, rgba(140,96,40,.10) 0 3%, transparent 5%),
+    radial-gradient(circle at 22% 82%, rgba(120,80,30,.12) 0 4%, transparent 7%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-attachment:fixed,fixed,scroll,scroll,scroll,scroll,scroll;
+}
+a{color:var(--lapis);text-decoration-color:rgba(31,63,122,.45);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--rubric);outline-offset:2px}
+.wrap{
+  max-width:960px;margin:0 auto;padding:0 56px 72px;position:relative;
+  background:
+    linear-gradient(var(--ruling),var(--ruling)) 28px 0/1px 100% no-repeat,
+    linear-gradient(var(--ruling),var(--ruling)) 34px 0/1px 100% no-repeat,
+    linear-gradient(var(--ruling),var(--ruling)) calc(100% - 28px) 0/1px 100% no-repeat,
+    linear-gradient(var(--ruling),var(--ruling)) calc(100% - 34px) 0/1px 100% no-repeat;
+}
+@media (max-width:640px){.wrap{padding:0 22px 56px;background:none}}
+header{padding:64px 0 28px;display:grid;gap:14px;justify-items:center}
+.kicker{font-family:var(--caps);font-size:1rem;letter-spacing:.12em;color:var(--rubric)}
+h1,h2,h3{font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-family:var(--heading);font-size:clamp(2.4rem,6.4vw,4.1rem);letter-spacing:.02em;color:var(--rubric);text-shadow:0 1px 0 rgba(255,240,210,.5)}
+h2{font-family:var(--heading);font-size:2.05rem;letter-spacing:.02em;color:var(--rubric)}
+h3{font-family:var(--caps);font-size:1.3rem;color:var(--lapis);letter-spacing:.03em}
+.latin{display:block;font-family:var(--caps);font-size:.95rem;letter-spacing:.14em;color:var(--faded);margin-bottom:4px}
+p{margin:0 auto;max-width:60ch}
+.lede{font-size:1.2rem;text-align:left;max-width:56ch}
+.lede::first-letter{
+  float:left;font-family:var(--display);font-size:4.4rem;line-height:.8;padding:8px 10px 4px 8px;margin:4px 12px 0 0;
+  color:var(--lapis);border:1.5px solid var(--rubric);outline:1px solid var(--rubric);outline-offset:3px;background:rgba(255,246,220,.45)
+}
+.fleuron{color:var(--rubric);font-size:1.4rem;letter-spacing:.6em;padding-left:.6em}
+section{padding:44px 0 0;display:grid;gap:18px;justify-items:center}
+section > *{width:100%}
+.rule{height:9px;max-width:520px;margin:0 auto;border-top:1px solid var(--rubric);border-bottom:1px solid var(--rubric);opacity:.55}
+
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.work{
+  padding:20px 18px;display:grid;gap:8px;align-content:start;justify-items:center;
+  border:1px solid rgba(110,86,54,.45);outline:1px solid rgba(110,86,54,.25);outline-offset:-6px;
+  background:rgba(255,246,220,.28)
+}
+.pill{font-family:var(--caps);font-size:.9rem;letter-spacing:.1em}
+.pill::before,.pill::after{content:" ❦ ";font-size:.8em}
+.pill.live{color:var(--lapis)}
+.pill.soon{color:var(--rubric)}
+.credits{font-size:.95rem;color:var(--faded);display:grid;gap:4px}
+.credits p{max-width:80ch}
+footer{margin-top:56px;padding-top:18px;font-size:.98rem;color:var(--faded);display:grid;gap:6px}
+footer .explicit{font-family:var(--display);font-size:1.7rem;color:var(--rubric)}
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.dl{font-family:var(--caps);font-size:1.25rem;letter-spacing:.03em}
+.size{font-style:italic;font-size:.92rem;color:var(--faded)}
+.prose{display:grid;gap:14px;text-align:left}
+.prose p{max-width:62ch}
+.back{font-family:var(--caps);letter-spacing:.08em}
+.letter p,.latintext p{max-width:64ch;position:relative}
+.salute{font-family:var(--caps);letter-spacing:.06em;color:var(--lapis);text-align:center;font-size:1.15rem}
+.n{font-family:var(--caps);color:var(--rubric);font-size:.95rem;margin-right:.35em}
+.fn{font-size:.72em;vertical-align:super;line-height:0;text-decoration:none;color:var(--rubric);padding:0 .12em}
+.notes{text-align:left;max-width:64ch;margin:0 auto;padding-left:1.6em;display:grid;gap:10px;font-size:1.02rem}
+.notes li::marker{font-family:var(--caps);color:var(--rubric)}
+.notes a[aria-label]{text-decoration:none}
+.latintext{font-style:italic}
+.latintext .salute,.latintext .n{font-style:normal}
+:target{background:rgba(255,246,220,.6);outline:1px solid var(--ruling);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Cassiodorus · Variae II.40</div>
+  <h1>The King to Boethius, on a Lyre Player</h1>
+  <div class="fleuron" aria-hidden="true">❧ ❧ ❧</div>
+  <p class="lede">Clovis, king of the Franks, had heard of the fame of Theoderic's table and wanted a lyre player of his own. Theoderic promised him one, and handed the choice to Boethius, whose learning in music he knew. The letter Cassiodorus drafted for the occasion is a small treatise on the power of music: the modes and what they do to the soul, Orpheus and the Sirens, David's lyre, the singing strings, and the harmony of heaven that only reason can hear. The musician it asked for travelled north with the king's envoys, who also carried a request to spare the defeated Alamanni.</p>
+</header>
+
+<section aria-labelledby="text-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="text-h"><span class="latin">Epistula</span>The letter</h2>
+  <div class="prose letter">
+    <p class="salute">King Theoderic to Boethius, Patrician</p>
+
+    <p><span class="n">1</span> When the king of the Franks, drawn by the fame of our table,<a class="fn" href="#n1" id="r1">1</a> begged us earnestly for a lyre player,<a class="fn" href="#n2" id="r2">2</a> we promised to grant it for one reason alone: we knew that you were expert in the learning of music. For it lies close to your hand to choose a learned man, since you have been able to reach the discipline itself, set high as it is on a steep place.</p>
+
+    <p><span class="n">2</span> What is there more excellent than she who tunes the fabric of heaven with resounding sweetness, and by the grace of her power holds together the agreement of nature scattered everywhere?<a class="fn" href="#n3" id="r3">3</a> For whatever comes into the conception of any measured form does not withdraw from the hold of harmony. Through her we think fittingly, speak beautifully, move in agreement. Whenever she reaches our ears under the law of her discipline, she commands the song; as artist of the hearing she changes our minds;<a class="fn" href="#n4" id="r4">4</a></p>
+
+    <p><span class="n">3</span> and when this busy delight comes forth from the secret place of nature like the queen of the senses, adorned with her modes, all other thoughts leap away; she has everything cast out, so that the one delight is to hear her. She turns harmful sadness to gladness, thins out swollen rages, makes bloody savagery gentle, rouses the sloth that drowses in languor, gives back the most healthful rest to the sleepless, calls chastity corrupted by base love back to honourable pursuits, heals the weariness of mind that is always the enemy of good thoughts, turns deadly hatreds into helpful goodwill, and, which is a blessed kind of cure, drives out the passions of the soul by the sweetest pleasures.</p>
+
+    <p><span class="n">4</span> She soothes the bodiless soul by bodily means, and by hearing alone leads it where she will, though she cannot hold it with words. Silent, a man cries aloud with his hands, speaks without a mouth, and through the service of things that cannot feel is able to rule over the senses. Among men all this is done by five tones, each called by the name of the province where it was found.<a class="fn" href="#n5" id="r5">5</a> For the divine mercy scattered its gifts from place to place, while it made all its works worthy of great praise. The Dorian bestows prudence and brings about chastity. The Phrygian stirs up battles and kindles the longing for fury. The Aeolian calms the storms of the mind and grants sleep to those it has already soothed. The Iastian sharpens the understanding of the dull and, as the agent of it, grants those weighed down by earthly desire an appetite for heavenly goods. The Lydian, invented against excessive cares and weariness of the soul, restores it by relaxing it and strengthens it by delight.</p>
+
+    <p><span class="n">5</span> This a corruptible age has bent to dancing, and made an honourable remedy into a shameful contrivance. Now this number five stands in a threefold division. For every tone has a highest and a lowest, and these are named in relation to the middle. And since things that are referred to each other in turn cannot exist without each other, it was usefully established that artificial music, that is, music worked out on various instruments by the labours of its authors, should be contained in fifteen modes.<a class="fn" href="#n6" id="r6">6</a></p>
+
+    <p><span class="n">6</span> To these things human ingenuity added something greater, and by most learned inquiry gathered for the earth a certain harmony called the diapason, made up, that is, of all, so that this wonderful union might contain every power that the whole of melody could have.<a class="fn" href="#n7" id="r7">7</a> From this Orpheus ruled the dumb animals to good effect, and invited the wandering herds to scorn their pastures and come instead to the feast of listening. While he sang, the Tritons loved the dry land; Galatea played on solid ground; bears left their beloved woods; lions at last abandoned the reed-beds that were their homes; the prey rejoiced beside its hunter. Contrary desires were gathered into one assembly, and as the lyre spoke with its string, all things put their trust in their enemies.<a class="fn" href="#n8" id="r8">8</a></p>
+
+    <p><span class="n">7</span> The Dircaean Amphion, too, is said to have built the walls of Thebes by singing to the strings, so that, as he roused men wilting with toil to zeal for completion, the very stones were believed to have left their crags and come. And Musaeus, son of Orpheus both by his art and by nature, is celebrated by the mighty tongue of Maro, who tells that he was set among the dead in the highest bliss because he delighted the happy souls throughout the Elysian Fields with the beats of seven strings; signifying that whoever is granted to feast on the sweetness of this discipline enjoys the highest reward.<a class="fn" href="#n9" id="r9">9</a></p>
+
+    <p><span class="n">8</span> But all these things seem to have been done by human effort, through the music of the hand. Natural rhythm, however, is known to have been given to the living voice. It keeps the melody beautifully when one is silent at the right moment, speaks in due measure, and walks the road of the accents with a voice ordered in musical feet. The speech of orators, too, strong and sweet, was found out for moving minds, so that judges are angered at the guilty and take pity on those who have erred; and whatever the eloquent man can achieve belongs, without doubt, to the glory of this discipline.</p>
+
+    <p><span class="n">9</span> To poets also, as Terentianus testifies, two principal metres were given first, the heroic and the iambic, one to rouse and the other to calm.<a class="fn" href="#n10" id="r10">10</a> From these were born various metres to delight the minds of listeners, and as the tones do on instruments, so in the human voice teeming metres have given birth to the various affections of the mind.</p>
+
+    <p><span class="n">10</span> Curious antiquity reports that the Sirens sang marvellously, and though the waves were carrying the sailors away and the wind was filling their canvas, they chose, sweetly deceived, to run upon the rocks rather than suffer such sweetness to pass them by. Only the man of Ithaca escaped them, who at once stopped up his sailors' ears, through which they would have been lured. Against the harmful sweetness that most prudent man devised a most happy deafness, and what his men could not conquer by understanding, they overcame better by not attending. Himself he bound with tight knots to the solid timber of the mast, so that he might both try the famous songs with free ears and, bound, escape the dangers of the sweet-sounding voice while the waves swept him on.</p>
+
+    <p><span class="n">11</span> But so that we too, by the example of the wise Ithacan, may pass such things by, let us speak of that Psalter which came down from heaven,<a class="fn" href="#n11" id="r11">11</a> which a man celebrated in song throughout the world composed and set to music for the health of the soul, so that by these hymns the wounds of the mind are healed and the singular grace of the Godhead is won. Here is something for the world to marvel at and believe: David's lyre drove out the devil; a sound gave orders to spirits; and as the lyre sang, a king returned to freedom whom an enemy within held foully in his possession.<a class="fn" href="#n12" id="r12">12</a></p>
+
+    <p><span class="n">12</span> For though many instruments of this delight have been devised, nothing has been found more effective for moving minds than the caressing resonance of the hollow lyre. This, we think, is why the string is called <i>chorda</i>: because it easily moves the heart, <i>corda</i>. There such concord of sounds is gathered amid their differences that a string, when struck, makes its neighbour tremble of its own accord, though no one has touched it. Such is the force of agreement that it makes an unfeeling thing move by itself, because its partner is known to have been set in motion.<a class="fn" href="#n13" id="r13">13</a></p>
+
+    <p><span class="n">13</span> From this come diverse voices without a tongue; from this, out of varied sounds, is made a kind of sweetest choir: one string high, from extreme tension, another low, from some slackness, another in the middle, its back most sweetly tempered;<a class="fn" href="#n14" id="r14">14</a> so that men cannot bring themselves to so great a unity as things without reason have reached in their fellowship of agreement. For there whatever sounds out high, whatever heavy, whatever rough, whatever most pure, and with every other difference, is gathered as it were into a single ornament; and as a diadem charms the eyes with the varied light of its gems, so the lyre charms the hearing with diversity of sound.</p>
+
+    <p><span class="n">14</span> Talking web of the Muses, wordy warp, singing threads, in which lies hidden what the clear-voiced plectrum makes sweetly heard!<a class="fn" href="#n15" id="r15">15</a> Mercury is said to have invented the lyre in imitation of the dappled tortoise; and since it brings about such great benefits, the astronomers thought it should be looked for among the stars, arguing that music is heavenly, since they could make out the shape of the lyre set among the constellations.<a class="fn" href="#n16" id="r16">16</a></p>
+
+    <p><span class="n">15</span> The harmony of heaven, however, cannot be adequately unfolded in human speech: reason has given it to the mind alone, and nature has not betrayed it to the ears. For they say that we must believe the bliss of heaven to enjoy those delights, which neither fail by coming to an end nor wither by any pause. They tell that the things above dwell in understanding itself, that the heavenly things enjoy these very delights, and that, cleaving to such contemplations, they are held without ceasing in blessed delights.<a class="fn" href="#n17" id="r17">17</a></p>
+
+    <p><span class="n">16</span> They would have judged well indeed if they had placed the cause of heavenly bliss not in sounds but in the Creator, where there is truly joy without end, eternity abiding for ever without any weariness, and where the mere beholding of the Godhead makes it impossible for anything to be more blessed. This truly grants everlastingness, this heaps up delights; and as no creature exists apart from it, so without it no creature can have unchanging gladness.</p>
+
+    <p><span class="n">17</span> But since we have made a pleasurable digression, for it is always pleasant to talk of learning with the learned, let your wisdom choose the lyre player we said had been asked of us, the best of our time. He will do something of Orpheus when with sweet sound he has tamed the savage hearts of the nations.<a class="fn" href="#n18" id="r18">18</a> And as many thanks as are given to us, so many of ours are returned to you in equal measure, since you both obey our command and do what can bring you renown.</p>
+  </div>
+</section>
+
+<section aria-labelledby="notes-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="notes-h"><span class="latin">Notae</span>Notes</h2>
+  <ol class="notes">
+    <li id="n1"><i>convivii nostri fama</i>, literally "the fame of our banquet". The king of the Franks is Clovis, called <i>Luduin</i> in the letter that went to him with the musician (<i>Variae</i> 2.41). Theoderic was related to him by marriage: his wife Audofleda was of Clovis's family. Mommsen calls her Clovis's sister; Jordanes, the place he cites, calls her his daughter (<i>Getica</i> 57.295). <a href="#r1" aria-label="Back to the text">↩</a></li>
+    <li id="n2"><i>citharoedus</i>: a singer who accompanies himself on the cithara, the concert lyre. The letter to Clovis describes him "singing with mouth and hands in one concordant voice" (<i>ore manibusque consona voce cantando</i>, 2.41.4). Both <i>cithara</i> and <i>lyra</i> are rendered "lyre" here. <a href="#r2" aria-label="Back to the text">↩</a></li>
+    <li id="n3"><i>caeli machinam … modulatur</i>: music sets the heavens themselves to measure. Cassiodorus says the same in his <i>Institutes</i>: heaven and earth are not without music, and Pythagoras held that the world was made through music and can be governed by it (2.5.2). Sections 15–16 come back to this music of heaven, and correct it. <a href="#r3" aria-label="Back to the text">↩</a></li>
+    <li id="n4"><i>mutat animos artifex auditus</i> can also be read "the trained hearing changes our minds", with <i>auditus</i> as subject. Mommsen's text runs this sentence on into section 3 without a full stop. <a href="#r4" aria-label="Back to the text">↩</a></li>
+    <li id="n5"><i>quinque tonis</i>: the Dorian, Phrygian, Aeolian, Iastian (Hodgkin's "Ionian") and Lydian, each, the letter says, named after the province where it was found. Boethius, in the first chapter of his own treatise on music (<i>De institutione musica</i> 1.1), explains the names differently: each people delights in the mode that is like its own character, and the mode takes that people's name. There too the Phrygian is the mode that rouses: Pythagoras calms a drunken youth, inflamed by a Phrygian tune, by having the mode changed. <a href="#r5" aria-label="Back to the text">↩</a></li>
+    <li id="n6">Each of the five has a low form and a high form, the Hypodorian and Hyperdorian and so on, which makes fifteen. Cassiodorus lists all fifteen, with the intervals between them, in the <i>Institutes</i> (2.5.8). Mommsen suspected <i>dicuntur ad medium</i>, "are named in relation to the middle", and would rather read <i>ducunt</i> or <i>adiguntur</i>. But the transmitted words make sense: the <i>Institutes</i> define music as the science of numbers "that are said in relation to something", like the double and the triple (2.5.4), and the next sentence here speaks of things "referred to each other in turn", the logician's relatives. The letter uses three words for these scales: <i>toni</i> ("tones"), <i>modi</i> ("modes") and, in section 3, <i>tropi</i>, also rendered "modes". <a href="#r6" aria-label="Back to the text">↩</a></li>
+    <li id="n7"><i>diapason</i>, Greek for "through all": our octave, the consonance that contains all the notes. The <i>Institutes</i> explain the name the same way, "as if made up of all the sounds" (2.5.7). <a href="#r7" aria-label="Back to the text">↩</a></li>
+    <li id="n8"><i>fide dicente lyra omnia sibi adversa crediderunt</i>. <i>Fides</i> is a lyre string, and also trust: as the lyre spoke through its <i>fides</i>, the animals "trusted" (<i>crediderunt</i>) their natural enemies. <a href="#r8" aria-label="Back to the text">↩</a></li>
+    <li id="n9">Virgil, <i>Aeneid</i> 6. In the Elysian Fields "the Thracian priest in his long robe" plays the seven notes on the lyre (lines 645–647); a few lines later the Sibyl addresses "Musaeus before all", who stands taller than the crowd (666–668). Virgil does not name the priest, who is usually taken to be Orpheus, and he does not give Musaeus the lyre. The letter has run the two together. Mommsen quotes both passages side by side. <a href="#r9" aria-label="Back to the text">↩</a></li>
+    <li id="n10">Terentianus Maurus, <i>On Metres</i>, lines 1580 and following, as Mommsen identifies them: "Antiquity holds that two hexameters were born first: the one is the heroic, the other they call the iambic." <a href="#r10" aria-label="Back to the text">↩</a></li>
+    <li id="n11"><i>psalterium</i> is both the Book of Psalms and the psaltery, the stringed instrument; the <i>Institutes</i> say that the Psalter is named after the instrument (2.5.3). <i>lapso caelo</i>, "fallen from heaven", is the reading of one manuscript, which Mommsen follows; most have <i>lapsum caelo</i>, which gives the same sense. The man "sung throughout the whole world" is David. <a href="#r11" aria-label="Back to the text">↩</a></li>
+    <li id="n12">1 Kings 16:14–23 in the Latin Bible (1 Samuel in modern ones): an evil spirit troubles Saul, David is sent for because he is skilled on the harp, "and Saul was refreshed, and was better, for the evil spirit departed from him." The <i>Institutes</i> tell the same story among music's cures (2.5.9). Some manuscripts read <i>cithara ter</i>, "the lyre three times", probably why Hodgkin's version of 1886 has David drive the spirit away "three (?) times". <a href="#r12" aria-label="Back to the text">↩</a></li>
+    <li id="n13">A pun, <i>chorda</i> "string" and <i>corda</i> "hearts", and then a piece of observation: one string set sounding by another that has been struck, with no touch of its own. <a href="#r13" aria-label="Back to the text">↩</a></li>
+    <li id="n14"><i>haec media tergo blandissime temperato</i>. <i>Tergum</i> is "back" or "hide", and its sense here is not certain; the translation keeps the literal word. Perhaps the stretched length of the string is meant, between the tight and the slack. <a href="#r14" aria-label="Back to the text">↩</a></li>
+    <li id="n15"><i>in quibus arguto plectro tegitur quod dulciter audiatur</i>. As printed, "in which, by the clear plectrum, is covered what is sweetly heard". Mommsen suggests the order <i>tegitur quod arguto plectro</i>, and the translation follows his sense: the sound lies hidden in the strings until the plectrum releases it. One manuscript has <i>texitur</i>, "is woven", which would suit the web. <a href="#r15" aria-label="Back to the text">↩</a></li>
+    <li id="n16"><i>testudo</i>, the tortoise: in the story, Mercury made the first lyre from a tortoise shell. The constellation is Lyra. <a href="#r16" aria-label="Back to the text">↩</a></li>
+    <li id="n17">"They" are not named: those who taught that the heavens make music, which reason gives to the mind but nature does not let the ears hear. Section 16 keeps their delight and moves its cause from the sounds to the Creator. <a href="#r17" aria-label="Back to the text">↩</a></li>
+    <li id="n18"><i>gentilium fera corda</i>: "the savage hearts of the nations". <i>Gentiles</i> are the peoples outside Rome; here, the Franks. The joke has an edge. The same envoys who brought the lyre player brought Clovis a request to spare the defeated Alamanni who had fled into Theoderic's lands (<i>Variae</i> 2.41.1–4). <a href="#r18" aria-label="Back to the text">↩</a></li>
+  </ol>
+</section>
+
+<section aria-labelledby="music-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="music-h"><span class="latin">De musica</span>The music in the letter</h2>
+  <div class="prose">
+    <p>The digression the king apologises for in section 17 takes up nearly the whole letter, and much of it turns up again in the chapter on music in Cassiodorus's later <i>Institutes</i>: the fifteen tones (2.5.8), the diapason "made up of all the sounds" (2.5.7), music as the measure of heaven and earth (2.5.2), the Psalter named after an instrument (2.5.3), and David curing Saul (2.5.9). The school book is more sober than the letter. It passes over Orpheus's lyre and the Sirens' song "as fables" before it comes to David, and it has nothing of Amphion or Musaeus, of the effect of each tone on the soul, of strings that sound one another, or of the lyre among the stars.</p>
+    <p>The letter also shows what a Roman of the court thought music was for. It is less about sound than about the soul: each mode works on a particular passion, music can heal or corrupt, and rhetoric and poetry belong to it too, since the orator moves judges and the poet's metres rouse and calm. The modes themselves are a puzzle. Cassiodorus names five, each from a region, and gives each a moral effect. Boethius, in his own treatise on music, gives the same names a different explanation, from the characters of the peoples.</p>
+    <p>Why ask Boethius? The letter says it plainly: he knows the discipline, and the discipline "set high on a steep place" is most likely the theory, not the playing. Mommsen read the three letters to Boethius in the <i>Variae</i> (on underweight coin, on the clocks for Gundobad, and this one) as seemingly addressed to a private man, to judge from what they ask of him, not to an official. The king wants a performer, and goes to the theorist to find him.</p>
+    <p>The companion letter to Clovis (<i>Variae</i> 2.41) shows what else was at stake. Clovis had beaten the Alamanni and killed their king; the survivors had fled into Theoderic's territory, and Theoderic asks him, in courteous but firm terms, to leave them alone. The lyre player was sent "together with" the envoys who carried that request. The letter to Boethius ends by hoping he will tame "the savage hearts of the nations". It was not only a compliment to music.</p>
+  </div>
+</section>
+
+<section aria-labelledby="latin-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="latin-h"><span class="latin">Textus</span>The Latin</h2>
+  <div class="prose latintext" lang="la">
+    <p class="salute">Boethio patricio Theodericus rex</p>
+    <p><span class="n">1</span> Cum rex Francorum convivii nostri fama pellectus a nobis citharoedum magnis precibus expetisset, sola ratione complendum esse promisimus, quod te eruditionis musicae peritum esse noveramus. adiacet enim vobis doctum eligere, qui disciplinam ipsam in arduo collocatam potuistis attingere.</p>
+    <p><span class="n">2</span> Quid enim illa praestantius, quae caeli machinam sonora dulcedine modulatur et naturae convenientiam ubique dispersam virtutis suae gratia comprehendit? quicquid enim in conceptum alicuius modificationis existit, ab harmoniae continentia non recedit. per hanc competenter cogitamus, pulchre loquimur, convenienter movemur: quae quotiens ad aures nostras disciplinae suae lege pervenerit, imperat cantum, mutat animos artifex auditus,</p>
+    <p><span class="n">3</span> et operosa delectatio haec cum de secreto naturae tamquam sensuum regina tropis suis ornata processerit, reliquae cogitationes exiliunt omniaque facit eici, ut ipsam solummodo delectet audiri. tristitiam noxiam iucundat, tumidos furores attenuat, cruentam saevitiam efficit blandam, excitat ignaviam soporantem languore, vigilantibus reddit saluberrimam quietem, vitiatam turpi amore ad honestum studium revocat castitatem, sanat mentis taedium bonis cogitationibus semper adversum, perniciosa odia convertit ad auxiliatricem gratiam et quod beatum genus curationis est, per dulcissimas voluptates expellit animi passiones.</p>
+    <p><span class="n">4</span> Incorpoream animam corporaliter mulcet et solo auditu ad quod vult deducit, quam tenere non praevalet verbo: tacitus manibus clamat, sine ore loquitur et per insensibilium obsequium praevalet sensuum exercere dominatum. hoc totum inter homines quinque tonis agitur, qui singuli provinciarum ubi reperti sunt nominibus vocitantur. miseratio quippe divina localiter sparsit gratiam, dum omnia sua valde fecit esse laudanda. Dorius prudentiae largitor et castitatis effector est. Phrygius pugnas excitat, votum furoris inflammat. Aeolius animi tempestates tranquillat somnumque iam placatis attribuit. Iastius intellectum obtusis acuit et terreno desiderio gravatis caelestium appetentiam bonorum operator indulget. Lydius contra nimias curas animae taediaque repertus remissione reparat et oblectatione corroborat.</p>
+    <p><span class="n">5</span> Hoc ad saltationes corruptibile saeculum flectens honestum remedium turpe fecit esse commentum. hic vero numerus quinarius trina divisione consistit. omnis enim tonus habet summum et imum: haec autem dicuntur ad medium. et quoniam sine se esse non possunt quae alterna sibi vicissitudine referuntur, utiliter inventum est artificialem musicam, id est auctorum operationibus diversis organis exquisitam, modis quindecim contineri.</p>
+    <p><span class="n">6</span> His rebus aliquid maius adiciens humana sollertia terris quandam harmoniam doctissima inquisitione collegit, quae diapason nominatur, ex omnibus scilicet congregata, ut virtutes, quas universum melos habere potuisset, haec adunatio mirabilis contineret. hinc Orpheus mutis animalibus efficaciter imperavit vagosque greges contemptis pascuis ad audiendi epulas potius invitavit. illo cantante amaverunt siccas Tritones terras: Galatea lusit in solidis: deseruerunt ursi amabiles silvas: leones domestica tandem canneta reliquerunt: iuxta praedonem suum praeda gaudebat. in unum conventum contraria vota collecta sunt et fide dicente lyra omnia sibi adversa crediderunt.</p>
+    <p><span class="n">7</span> Amphion quoque Dircaeus canendo chordis Thebanos muros dicitur condidisse, ut, cum homines labore marcidos ad studium perfectionis erigeret, saxa ipsa crederentur relictis rupibus advenisse. Musaeum etiam, et artis Orphei filium et naturae, Maronis praepotens lingua concelebrat, dicens apud inferos in summa beatitudine constitutum, quod per Elysios campos felices animas septem chordarum pulsibus amoenabat, significans summo praemio perfrui, cui disciplinae huius contigerit suavitatibus epulari.</p>
+    <p><span class="n">8</span> Sed haec omnia humano studio per manualem musicam videntur effecta. naturalis autem rhythmus animatae voci cognoscitur attributus: qui tunc melos pulchre custodit, si apte taceat, congruenter loquatur et per accentus viam musicis pedibus composita voce gradiatur. inventa est quoque ad permovendos animos oratorum fortis ac suavis oratio, ut criminosis irascantur iudices, misereantur errantibus: et quicquid potest eloquens efficere, ad huius disciplinae non est dubium gloriam pertinere.</p>
+    <p><span class="n">9</span> Poetis etiam, Terentiano testante, duo primum metra principalia sunt tributa, id est heroicum et iambicum, unum quod erigeret, alterum quod placaret. ex quibus ad oblectandos animos audientum diversa progenita sunt et ut in organis toni, ita in humana voce varias animi affectiones gravida metra pepererunt.</p>
+    <p><span class="n">10</span> Sirenas in miraculum cantasse curiosa prodit antiquitas et quamvis navigantes fluctus abduceret, carbasa ventus inflaret, eligebant suaviter decepti scopulos incurrere, ne tantam paterentur dulcedinem praeterire. quibus solus Ithacus evasit, qui nautis sollicitatorem protinus obstruxit auditum. contra noxiam dulcedinem cogitavit vir prudentissimus felicissimam surditatem et quam vincere intellegendo non poterant, melius non advertendo superabant. se vero soliditati arboris constrictis nexibus illigavit, ut et famosos cantus liberis auribus probare potuisset et pericula dulcisonae vocis unda rapiente vinctus evaderet.</p>
+    <p><span class="n">11</span> Verum ut et nos talia exemplo sapientis Ithaci transeamus, loquamur de illo lapso caelo psalterio, quod vir toto orbe cantabilis ita modulatum pro animae sospitate composuit, ut his hymnis et mentis vulnera sanentur et divinitatis singularis gratia conquiratur. en quod saeculum miretur et credat: pepulit Davitica lyra diabolum: sonus spiritibus imperavit: et canente cithara rex in libertatem rediit, quem internus inimicus turpiter possidebat.</p>
+    <p><span class="n">12</span> Nam licet huius delectationis organa multa fuerint exquisita, nihil tamen efficacius inventum est ad permovendos animos quam concavae citharae blanda resultatio. hinc etiam appellatam aestimamus chordam, quod facile corda moveat: ubi tanta vocum collecta est sub diversitate concordia, ut vicina chorda pulsata alteram faciat sponte contremiscere, quam nullum contigit attigisse. tanta enim vis est convenientiae, ut rem insensualem sponte se movere faciat, quia eius sociam constat agitatam.</p>
+    <p><span class="n">13</span> Hinc diversae veniunt sine lingua voces: hinc variis sonis efficitur quidam suavissimus chorus, illa acuta nimia tensione, ista gravis aliqua laxitate, haec media tergo blandissime temperato, ut homines se ad tantam perducere non praevaleant unitatem, in quantam ad socialem convenientiam ratione carentia pervenerunt. ibi enim quicquid excellenter, quicquid ponderatim, quicquid rauce, quicquid purissime aliasque distantias sonat, quasi in unum ornatum constat esse collectum, et ut diadema oculis varia luce gemmarum, sic cithara diversitate soni blanditur auditui.</p>
+    <p><span class="n">14</span> Musarum tela loquax, stamina verbosa, fila canentia, in quibus arguto plectro tegitur quod dulciter audiatur. hanc igitur ad imitationem variae testudinis Mercurius dicitur invenisse, quam tanta utillima procurantem astronomi inter stellas requirendam esse putaverunt, persuadentes caelestem esse musicam, quando lyrae formam comprehendere potuerunt inter sidera collocatam.</p>
+    <p><span class="n">15</span> Harmonia vero caeli humano sermone idonee non potest explicari, quam ratio tantum animo dedit, sed auribus natura non prodidit. dicunt enim debere credi, ut beatitudo caelestis illis oblectationibus perfruatur, quae nec fine deficit nec aliqua intermissione marcescit. in ipso quippe intellectu habitare referunt superna, ipsis deliciis caelestia perfrui et talibus contemplationibus inhaerentia beatis iugiter delectationibus contineri.</p>
+    <p><span class="n">16</span> Bene quidem arbitrati, si causam caelestis beatitudinis non in sonis, sed in creatore posuissent, ubi veraciter sine fine gaudium est, sine aliquo taedio manens semper aeternitas, et inspectio sola divinitatis efficit, ut beatius esse nil possit. haec veraciter perennitatem praestat, haec iucunditates accumulat: et sicut praeter ipsam creatura non extat, ita sine ipsa incommutabilem laetitiam habere non praevalet.</p>
+    <p><span class="n">17</span> Sed quoniam nobis facta est voluptuosa digressio, quia semper gratum est de doctrina colloqui cum peritis, citharoedum, quem a nobis diximus postulatum, sapientia vestra eligat praesenti tempore meliorem, facturus aliquid Orphei, cum dulci sono gentilium fera corda domuerit. et quantae nobis gratiae fuerint actae, tantae vobis et nostrae aequabili compensatione referuntur, qui et imperio nostro paretis et quod vos clarificare possit, efficitis.</p>
+  </div>
+</section>
+
+<section aria-labelledby="about-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h2 id="about-h"><span class="latin">De hac pagina</span>About this page</h2>
+  <div class="prose">
+    <p>The Latin is Theodor Mommsen's text of 1894 (<i>Cassiodori Senatoris Variae</i>, Monumenta Germaniae Historica, Auctores antiquissimi 12, pp. 70–72), which is in the public domain. It was read from the page images of that edition at the <a href="https://archive.org/details/cassiodorisenato12cass">Internet Archive</a>. Section numbers are Mommsen's.</p>
+    <p>Mommsen dates the letter, with its companion to Clovis, to 507. He puts Clovis's great victory over the Alamanni before 500, perhaps in 495, too early for this letter: Boethius, born about 482, could not then have held the place the letter gives him, and Cassiodorus was not yet the king's quaestor. If, as Mommsen thinks likely, the Alamanni who fled to Theoderic were settled in Pannonia, that came only after Theoderic's war there, which began in 504, and the letters followed the complaints the victorious Franks then made at Ravenna: so 507. Thomas Hodgkin, following von Schubert, put the Franks' victory in 503 or 504.</p>
+    <p>The translation was made by Claude, an AI model, from the Latin. Thomas Hodgkin's condensed version of 1886 was read; no other English translation was consulted. Neither the translation nor the notes have been reviewed by a human Latinist; use them with that in mind.</p>
+    <p>Works used: Mommsen's edition, including the letter to Clovis (<i>Variae</i> 2.41), the apparatus, his footnotes on Virgil and Terentianus, his introduction on the date and his index entry on Boethius; Thomas Hodgkin, <i>The Letters of Cassiodorus</i> (1886); Cassiodorus, <i>Institutes</i> 2.5.2–9; Boethius, <i>De institutione musica</i> 1.1; Virgil, <i>Aeneid</i> 6.637–678; Jordanes, <i>Getica</i> 57.295; 1 Kings (1 Samuel) 16:14–23 in the Douay-Rheims version.</p>
+    <p>The translation and notes are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>: you may copy, share and adapt them for non-commercial purposes, with credit. The Latin text is in the public domain.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="explicit">Explicit</span>
+  <a class="back" href="../">Cassiodorus</a>
+  <a class="back" href="../../">Minds of the Middle Ages</a>
+  <span>Created by Chris Duffy with Claude Code</span>
+</footer>
+
+</div>
+</body>
+</html>
